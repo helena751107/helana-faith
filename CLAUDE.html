@@ -42,9 +42,6 @@
 </script>
 <link rel="icon" href="./icons/favicon-32.png" type="image/png">
 <link rel="manifest" href="./site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=JetBrains+Mono:wght@400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://helena751107.github.io/helena_phone/assets/webzine.css">
 <style>
 :root {
   --ink:#f4efe6; --ink-dim:#b5a999; --ink-mute:#7a7064;
@@ -107,6 +104,8 @@ h1{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);font-weight:600;m
 .sec.open .sec-i{opacity:1;padding:0 14px 14px}
 mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 </style>
+<link rel="stylesheet" href="./assets/threshold/editions.css">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 </head>
 <body>
 <div class="spine" aria-hidden="true"><div class="spine-fill" id="spineFill"></div></div>
@@ -114,7 +113,7 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
   <a class="brand" href="./">Helana <em>Faith</em></a>
   <nav>
     <a href="./">Home</a>
-    <a href="./docs/">Docs</a>
+    <a href="./pages/">Library</a>
     <a href="https://helena751107.github.io/helena_phone/">Hub</a>
     <button type="button" id="themeBtn">Theme</button>
   </nav>
@@ -123,9 +122,9 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
   <div class="kicker">Faith · Docs</div>
   <h1>CLAUDE.md — 헬레나 OS 헌법</h1>
   <p class="deck">이 문서는 AI 에이전트(Claude Code)가 이 레포지토리에서</p>
-  <div class="meta">source · CLAUDE.md · bridge docs↔web · _Grok</div>
+  <div class="meta">source · CLAUDE.md · Helana Faith</div>
   <div class="appbar">
-    <input type="search" id="q" placeholder="페이지 내 검색…" autocomplete="off">
+    <input type="search" id="q" placeholder="섹션 검색…" aria-label="섹션 검색" autocomplete="off">
     <button type="button" id="fold">접기</button>
     <button type="button" id="expand">펼치기</button>
   </div>
@@ -161,6 +160,7 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 <li>완료 후 <code>git push</code> 자동 실행</li>
 <li>커밋 메시지에 작업 맥락 포함</li>
 </ul></article>
+  <p hidden id="empty" role="status">No matching sections. Try another word.</p>
   <footer class="foot">
     <div>Helana Faith · Docs Webzine</div>
     <div class="a">모든 계정은 큰누나 명의입니다.</div>
@@ -188,7 +188,7 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
       const sec = document.createElement('div');
       sec.className = 'sec open';
       const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'sec-h';
+      btn.type = 'button'; btn.className = 'sec-h';btn.setAttribute('aria-expanded','true');
       const tw = document.createElement('div'); tw.appendChild(h2.cloneNode(true));
       const ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = '+';
       btn.appendChild(tw); btn.appendChild(ico);
@@ -201,7 +201,7 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
       h2.replaceWith(sec);
       btn.addEventListener('click', () => {
         const on = !sec.classList.contains('open');
-        sec.classList.toggle('open', on);
+        sec.classList.toggle('open', on);btn.setAttribute('aria-expanded',String(on));
       });
     });
     const setAll = (open) => prose.querySelectorAll('.sec').forEach(s => s.classList.toggle('open', open));
@@ -210,10 +210,11 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
     document.getElementById('q')?.addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       prose.querySelectorAll('.sec').forEach(sec => {
-        const hit = !q || sec.innerText.toLowerCase().includes(q);
+        const hit = !q || sec.textContent.toLowerCase().includes(q);
         sec.style.display = hit ? '' : 'none';
-        if (hit && q) sec.classList.add('open');
+        if (hit && q) {sec.classList.add('open');sec.querySelector('button').setAttribute('aria-expanded','true')}
       });
+      document.getElementById('empty').hidden = [...prose.querySelectorAll('.sec')].some(s=>s.style.display!=='none');
     });
   }
 })();

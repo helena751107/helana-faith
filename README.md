@@ -30,4 +30,4 @@ A moving record, not a conclusion. (Reproducing the thinking, not the result.)
 - **No disparaging any religion or denomination** — the "third view" is inquiry, not exclusion.
 - **No theological assertion** — always defer to "an expert must confirm".
 
-> 🇰🇷 Korean guide (한국어 안내) → [index.html](.)
+> English edition → [index.html](.)

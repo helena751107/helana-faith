@@ -135,7 +135,7 @@ export function wrapText(ctx, text, maxW, font, size, lh) {
   return { lines, height: lines.length * size * lh, step: size * lh };
 }
 
-function shell(ctx, w, h, { accent = '#d4a84b', fill = '#0a0908' } = {}) {
+function shell(ctx, w, h, { accent = '#e7bf80', fill = '#07131f' } = {}) {
   ctx.clearRect(0, 0, w, h);
   rr(ctx, 2, 2, w - 4, h - 4, 22);
   ctx.fillStyle = fill;
@@ -150,7 +150,7 @@ function shell(ctx, w, h, { accent = '#d4a84b', fill = '#0a0908' } = {}) {
   });
 }
 
-function kicker(ctx, text, x, y, { color = '#d4a84b', size = 27 } = {}) {
+function kicker(ctx, text, x, y, { color = '#e7bf80', size = 27 } = {}) {
   ctx.save();
   ctx.font = `400 ${size}px ${MONO}`;
   ctx.fillStyle = color;
@@ -163,7 +163,7 @@ function kicker(ctx, text, x, y, { color = '#d4a84b', size = 27 } = {}) {
 function button(ctx, x, y, w, h, label, { solid = true, small = false } = {}) {
   rr(ctx, x, y, w, h, 4);
   if (solid) {
-    ctx.fillStyle = '#d4a84b'; ctx.fill();
+    ctx.fillStyle = '#e7bf80'; ctx.fill();
     ctx.fillStyle = '#171208';
   } else {
     ctx.fillStyle = 'rgba(9,8,7,.6)'; ctx.fill();
@@ -257,7 +257,7 @@ export function dashboardTexture({ stats, legend, modes, mode, narrow = false })
   const W = narrow ? 760 : 1300, H = narrow ? 1400 : 1360, P = narrow ? 56 : 76;
   const { c, x } = mk(W, H, ssFor(W, H, narrow ? 0.94 : 0.58));
   const hotspots = [];
-  shell(x, W, H, { fill: '#0a0908' });
+  shell(x, W, H, { fill: '#07131f' });
 
   kicker(x, narrow ? BRAND.kicker : BRAND.kickerDash, P, narrow ? 92 : 112, { size: narrow ? 20 : 24 });
   x.fillStyle = 'rgba(212,168,75,.5)'; x.fillRect(P + 4, narrow ? 112 : 134, 150, 2);
@@ -359,7 +359,7 @@ export function introTexture(narrow = false) {
   const hotspots = [];
   x.clearRect(0, 0, W, H);
   rr(x, 2, 2, W - 4, H - 4, 26);
-  x.fillStyle = '#0a0908'; x.fill();
+  x.fillStyle = '#07131f'; x.fill();
   x.strokeStyle = 'rgba(244,239,230,.18)'; x.lineWidth = 2; x.stroke();
 
   kicker(x, BRAND.kickerIntro, P, narrow ? 92 : 118, { size: narrow ? 20 : 23 });
@@ -454,7 +454,7 @@ export function inspectorTexture(node, rels, narrow = false) {
 
   const H = Math.max(by + bh + (narrow ? 66 : 70), narrow ? 720 : 600);
   const { c: out, x: o } = mk(W, H, ss);
-  shell(o, W, H, { fill: '#0a0908' });
+  shell(o, W, H, { fill: '#07131f' });
   blit(o, raw, W, H);
 
   return { canvas: out, hotspots, w: W, h: H };

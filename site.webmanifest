@@ -1,21 +1,16 @@
 {
   "id": "/helana-faith/",
-  "name": "Helana Faith · Faith Webzine",
+  "name": "Helana Faith — Faith as Fantasy",
   "short_name": "Helana Faith",
-  "description": "A hub for Christian faith content and community. Word · Prayer · Community · Witness. All accounts are under Big Sister's name.",
+  "description": "A doubting Thomas explores faith through dialogue and imagination.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/helana-faith/",
   "scope": "/helana-faith/",
-  "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui",
-    "browser"
-  ],
+  "display": "browser",
   "orientation": "any",
-  "background_color": "#0a0908",
-  "theme_color": "#0a0908",
+  "background_color": "#06111b",
+  "theme_color": "#06111b",
   "categories": [
     "lifestyle",
     "education",

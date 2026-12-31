@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="md→html index">
+<meta name="description" content="Essays, editorial notes and the interactive atlas.">
 <meta name="theme-color" content="#0a0908">
-<title>Helana Faith · Pages Bridge — Helana Faith</title>
+<title>Library — Helana Faith</title>
 <link rel="canonical" href="https://helena751107.github.io/helana-faith/pages/index.html">
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
       "@type": "WebPage",
       "@id": "https://helena751107.github.io/helana-faith/pages/index.html#webpage",
       "url": "https://helena751107.github.io/helana-faith/pages/index.html",
-      "name": "Helana Faith · Pages Bridge",
+      "name": "Library",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://github.com/helena751107#person"
@@ -42,9 +42,6 @@
 </script>
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=JetBrains+Mono:wght@400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://helena751107.github.io/helena_phone/assets/webzine.css">
 <style>
 :root {
   --ink:#f4efe6; --ink-dim:#b5a999; --ink-mute:#7a7064;
@@ -107,6 +104,8 @@ h1{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);font-weight:600;m
 .sec.open .sec-i{opacity:1;padding:0 14px 14px}
 mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 </style>
+<link rel="stylesheet" href="../assets/threshold/editions.css">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 </head>
 <body>
 <div class="spine" aria-hidden="true"><div class="spine-fill" id="spineFill"></div></div>
@@ -114,24 +113,35 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
   <a class="brand" href="../">Helana <em>Faith</em></a>
   <nav>
     <a href="../">Home</a>
-    <a href="../docs/">Docs</a>
+    <a href="../atlas.html">Atlas</a>
     <a href="https://helena751107.github.io/helena_phone/">Hub</a>
     <button type="button" id="themeBtn">Theme</button>
   </nav>
 </header>
 <main class="wrap">
-  <div class="kicker">Faith · Docs</div>
-  <h1>Helana Faith · Pages Bridge</h1>
-  <p class="deck">md→html index</p>
-  <div class="meta">source · pages/ · bridge docs↔web · _Grok</div>
+  <div class="kicker">Helana Faith &nbsp; / &nbsp; Volume 01</div>
+  <h1>Library</h1>
+  <p class="deck">Essays, editorial notes and the interactive atlas.</p>
+  <div class="meta">Volume 01 · Three collections</div>
   <div class="appbar">
-    <input type="search" id="q" placeholder="Search this page…" autocomplete="off">
+    <input type="search" id="q" placeholder="Filter sections…" aria-label="Filter sections" autocomplete="off">
     <button type="button" id="fold">Collapse</button>
     <button type="button" id="expand">Expand</button>
   </div>
-  <article class="prose" id="prose"><p>Index of this repo's document web pages (unified template · _Grok).</p><ul><li><a href="CLAUDE.html">CLAUDE.html</a></li><li><a href="README.html">README.html</a></li><li><a href="pages/index.html">pages/index.html</a></li></ul></article>
+  <article class="prose" id="prose">
+    <h2>Faith as Fantasy</h2>
+    <p>A doubting Thomas sets out across three traditions. Read the project introduction and the five questions behind the journal.</p>
+    <a href="../README.html">Read the introduction ↗</a>
+    <h2>The atlas</h2>
+    <p>Trace the connections between word, prayer, community and witness in seven chapters.</p>
+    <a href="../atlas.html#cover">Enter the 3D atlas ↗</a> &nbsp; <a href="../atlas.html?text#pillars">Read as text ↗</a>
+    <h2>Editorial principles</h2>
+    <p>How we protect the people in a story and leave theological questions open for review. Written in Korean.</p>
+    <a href="../CLAUDE.html" lang="ko">편집 원칙 읽기 ↗</a>
+  </article>
+  <p hidden id="empty" role="status">No matching sections. Try another word.</p>
   <footer class="foot">
-    <div>Helana Faith · Docs Webzine</div>
+    <div>Helana Helana Faith &nbsp; / &nbsp; Volume 01 Webzine</div>
     <div class="a">All accounts are under Big Sister's name.</div>
     <p style="margin-top:12px"><a href="../">← Landing</a> · <a href="https://helena751107.github.io/helena_phone/">S21 Hub</a></p>
   </footer>
@@ -157,7 +167,7 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
       const sec = document.createElement('div');
       sec.className = 'sec open';
       const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'sec-h';
+      btn.type = 'button'; btn.className = 'sec-h';btn.setAttribute('aria-expanded','true');
       const tw = document.createElement('div'); tw.appendChild(h2.cloneNode(true));
       const ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = '+';
       btn.appendChild(tw); btn.appendChild(ico);
@@ -170,7 +180,7 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
       h2.replaceWith(sec);
       btn.addEventListener('click', () => {
         const on = !sec.classList.contains('open');
-        sec.classList.toggle('open', on);
+        sec.classList.toggle('open', on);btn.setAttribute('aria-expanded',String(on));
       });
     });
     const setAll = (open) => prose.querySelectorAll('.sec').forEach(s => s.classList.toggle('open', open));
@@ -179,10 +189,11 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
     document.getElementById('q')?.addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       prose.querySelectorAll('.sec').forEach(sec => {
-        const hit = !q || sec.innerText.toLowerCase().includes(q);
+        const hit = !q || sec.textContent.toLowerCase().includes(q);
         sec.style.display = hit ? '' : 'none';
-        if (hit && q) sec.classList.add('open');
+        if (hit && q) {sec.classList.add('open');sec.querySelector('button').setAttribute('aria-expanded','true')}
       });
+      document.getElementById('empty').hidden = [...prose.querySelectorAll('.sec')].some(s=>s.style.display!=='none');
     });
   }
 })();

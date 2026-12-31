@@ -1,0 +1,24 @@
+@font-face{font-family:'Cormorant Garamond';src:url(regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(italic.woff2) format('woff2');font-style:italic;font-display:swap}
+:root[data-theme=dark]{--paper:#06111b;--paper-2:#0d1d2c;--paper-3:#14293a;--ink:#f8f3e7;--ink-dim:#c5d0dc;--ink-mute:#a4b3c2;--accent:#f3d398;--gold:#f3d398;--rule:#dcceaf2d;--rule2:#dcceaf60}
+:root[data-theme=light]{--accent:#805111;--gold:#845e1c;--ink-mute:#715f4a}
+:root{--sans:Arial,system-ui,sans-serif;--mono:ui-monospace,monospace}
+:root:not([data-onto]) body{background-image:linear-gradient(var(--paper),transparent 220px,var(--paper) 620px),linear-gradient(90deg,var(--paper),color-mix(in srgb,var(--paper) 73%,transparent)),url(fjord.webp);background-position:top center;background-repeat:no-repeat;background-size:100% 660px}
+.mast .brand{white-space:nowrap;letter-spacing:-.035em;text-transform:none;font:26px/1 'Cormorant Garamond',Georgia,serif;color:var(--ink);padding-inline:0;display:flex;align-items:center;gap:5px}
+.mast{padding-inline:5vw}.mast nav{flex-wrap:nowrap}.mast nav>*{display:flex;align-items:center}
+.wrap{max-width:900px;padding-block:clamp(56px,8vw,124px)}
+.wrap h1{font-size:clamp(46px,6.4vw,85px);font-weight:400;line-height:1;letter-spacing:-.04em;margin:.32em 0}
+.appbar{top:65px;background:var(--paper);border:0;border-block:1px solid var(--rule);padding:12px 0}
+.appbar input,.appbar button{border-radius:30px;padding-inline:16px;min-width:0}
+.appbar button:hover{color:var(--accent)}
+.sec{border:0;background:transparent;border-bottom:1px solid var(--rule);margin:0}
+.sec>.sec-h{padding:20px 0}
+.sec>.sec-h h2{font-weight:400;font-size:clamp(24px,3vw,36px);letter-spacing:-.02em}
+.sec .ico{border-radius:50%;flex:none}
+.sec .sec-i,.sec.open .sec-i{padding-inline:0}
+.prose img{display:block;max-width:100%;margin:1.75em auto;border-radius:4px}
+.prose{overflow-wrap:anywhere}.prose table{table-layout:fixed}.prose th:first-child{width:31%}
+.prose a:hover{text-decoration:underline;text-underline-offset:5px}
+#empty{padding:2em 0;text-align:center;color:var(--ink-dim)}
+@media(max-width:600px){.mast nav{gap:0}.mast nav>*{font-size:11px!important;padding-inline:5px!important;letter-spacing:.01em!important}.mast .brand{font-size:21px}.appbar{gap:5px}.appbar input{flex-basis:100%;font-size:15px}.appbar button{flex:1;padding-inline:7px} .mast nav a[href*="helena_phone"]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

@@ -140,9 +140,9 @@ add('r.checkin', 'Weekly Check-in', 'Rhythm', 5, 4, '06 · Rhythm', 'Once a week
 
 /* ── 07 · install ───────────────────────────────────────────────── */
 add('i.manifest', 'Manifest', 'Install', 6, 5, '07 · Install', 'site.webmanifest plus a gold F monogram.',
-  'Add to Home Screen or install as an app; it opens in a standalone window.', { chapter: 'install' });
-add('i.nows', 'No service worker', 'Install', 6, 4, '07 · Install', 'No service worker, so nothing is trapped in a cache.',
-  'The page you open is always the current one.', { chapter: 'install' });
+  'Add to Home Screen to open the journal in your browser.', { chapter: 'install' });
+add('i.nows', 'No service worker', 'Install', 6, 4, '07 · Install', 'Open the journal from a browser shortcut.',
+  'The shortcut needs an internet connection. Your browser manages its cache.', { chapter: 'install' });
 add('i.icon', 'F Monogram', 'Install', 6, 4, '07 · Install', 'icons/icon-192|512.png.',
   'A gold F — a mark you can find on a small screen.', { chapter: 'install' });
 add('i.eco', 'S21 Ecosystem', 'Install', 6, 5, '07 · Install', 'S21 Phone · Log · Piano · PsyCare, the same family.',

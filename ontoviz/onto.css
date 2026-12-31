@@ -70,3 +70,28 @@ html[data-onto="off"] .onto { display: none !important; }
 /* MCP dock sits above the 3D scene when opened by a tool */
 html[data-onto="on"] .wmcp { left: auto; right: 16px; bottom: 16px; }
 html[data-onto="on"] .wmcp-seal { display: none; }
+
+/* Let the constellations float over the same lake as the journal. */
+#ontoGl {
+  background:linear-gradient(#06101bc9,#071627a8 48%,#04111ef2),url(../assets/threshold/fjord.webp) center / cover;
+}
+#ontoGl canvas { background:transparent }
+html:not([data-onto="on"]) .chapter { scroll-margin-top:84px }
+html:not([data-onto="on"]) #ontoBack {
+  top:12px!important;left:20px!important;right:auto!important;bottom:auto!important;
+  font-size:10px!important;letter-spacing:.08em!important;padding:12px 14px!important;
+  background:#0d2031!important;color:#f3d398!important;
+}
+html:not([data-onto="on"]) .mast-left { visibility:hidden }
+@media (max-width:900px) {
+  html:not([data-onto="on"]) #ontoBack { left:auto!important;right:78px!important;top:16px!important }
+  html:not([data-onto="on"]) .mast-brand { font-size:.81rem }
+}
+@media (max-width:560px) {
+  html:not([data-onto="on"]) #ontoBack { right:68px!important; font-size:0!important;gap:0!important; padding:10px!important }
+  html:not([data-onto="on"]) #ontoBack span { font-size:16px }
+  html:not([data-onto="on"]) #ontoBack:after {content:"3D";font-size:12px;letter-spacing:0;margin-left:5px}
+}
+#ontoBack {position:fixed;z-index:200;display:flex;align-items:center;gap:8px;
+  border:1px solid #dab98099;border-radius:22px;font:600 12px/1.1 system-ui,sans-serif;
+  color:#f3d398;text-decoration:none}

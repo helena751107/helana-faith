@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,9 +42,6 @@
 </script>
 <link rel="icon" href="./icons/favicon-32.png" type="image/png">
 <link rel="manifest" href="./site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=JetBrains+Mono:wght@400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://helena751107.github.io/helena_phone/assets/webzine.css">
 <style>
 :root {
   --ink:#f4efe6; --ink-dim:#b5a999; --ink-mute:#7a7064;
@@ -107,6 +104,8 @@ h1{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);font-weight:600;m
 .sec.open .sec-i{opacity:1;padding:0 14px 14px}
 mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 </style>
+<link rel="stylesheet" href="./assets/threshold/editions.css">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 </head>
 <body>
 <div class="spine" aria-hidden="true"><div class="spine-fill" id="spineFill"></div></div>
@@ -114,22 +113,22 @@ mark.hit{background:color-mix(in srgb,var(--accent) 35%,transparent)}
   <a class="brand" href="./">Helana <em>Faith</em></a>
   <nav>
     <a href="./">Home</a>
-    <a href="./docs/">Docs</a>
+    <a href="./pages/">Library</a>
     <a href="https://helena751107.github.io/helena_phone/">Hub</a>
     <button type="button" id="themeBtn">Theme</button>
   </nav>
 </header>
 <main class="wrap">
   <div class="kicker">Faith · Docs</div>
-  <h1>Helana Faith — faith as fantasy</h1>
-  <p class="deck">What is real faith? A doubting Thomas (me) crosses Christianity, Catholicism, and Buddhism —</p>
-  <div class="meta">source · README.md · bridge docs↔web · _Grok</div>
+  <h1>Faith as Fantasy</h1>
+  <p class="deck">A note from Thomas on doubt, family and imagination.</p>
+  <div class="meta">Volume 01 · Introduction</div>
   <div class="appbar">
-    <input type="search" id="q" placeholder="페이지 내 검색…" autocomplete="off">
-    <button type="button" id="fold">접기</button>
-    <button type="button" id="expand">펼치기</button>
+    <input type="search" id="q" placeholder="Filter sections…" aria-label="Filter sections" autocomplete="off">
+    <button type="button" id="fold">Collapse</button>
+    <button type="button" id="expand">Expand</button>
   </div>
-  <article class="prose" id="prose"><p><img alt="Helana Faith — faith as fantasy, rendered on one phone" src="assets/social-preview.jpg"></p>
+  <article class="prose" id="prose"><p><img alt="A traveler approaches a luminous gate on a mountain lake" src="assets/threshold/poster0.webp"></p>
 <blockquote>
 <p>What is real faith? A doubting Thomas (me) crosses Christianity, Catholicism, and Buddhism —<br>
 starting not from doctrine but from doubt and imagination, to find genuine belief.</p>
@@ -177,8 +176,9 @@ A moving record, not a conclusion. (Reproducing the thinking, not the result.)</
 <li><strong>No theological assertion</strong> — always defer to &ldquo;an expert must confirm&rdquo;.</li>
 </ul>
 <blockquote>
-<p>🇰🇷 Korean guide (한국어 안내) → <a href=".">index.html</a></p>
+<p>English edition → <a href=".">index.html</a></p>
 </blockquote></article>
+  <p hidden id="empty" role="status">No matching sections. Try another word.</p>
   <footer class="foot">
     <div>Helana Faith · Docs Webzine</div>
     <div class="a">모든 계정은 큰누나 명의입니다.</div>
@@ -206,7 +206,7 @@ A moving record, not a conclusion. (Reproducing the thinking, not the result.)</
       const sec = document.createElement('div');
       sec.className = 'sec open';
       const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'sec-h';
+      btn.type = 'button'; btn.className = 'sec-h';btn.setAttribute('aria-expanded','true');
       const tw = document.createElement('div'); tw.appendChild(h2.cloneNode(true));
       const ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = '+';
       btn.appendChild(tw); btn.appendChild(ico);
@@ -219,7 +219,7 @@ A moving record, not a conclusion. (Reproducing the thinking, not the result.)</
       h2.replaceWith(sec);
       btn.addEventListener('click', () => {
         const on = !sec.classList.contains('open');
-        sec.classList.toggle('open', on);
+        sec.classList.toggle('open', on);btn.setAttribute('aria-expanded',String(on));
       });
     });
     const setAll = (open) => prose.querySelectorAll('.sec').forEach(s => s.classList.toggle('open', open));
@@ -228,10 +228,11 @@ A moving record, not a conclusion. (Reproducing the thinking, not the result.)</
     document.getElementById('q')?.addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       prose.querySelectorAll('.sec').forEach(sec => {
-        const hit = !q || sec.innerText.toLowerCase().includes(q);
+        const hit = !q || sec.textContent.toLowerCase().includes(q);
         sec.style.display = hit ? '' : 'none';
-        if (hit && q) sec.classList.add('open');
+        if (hit && q) {sec.classList.add('open');sec.querySelector('button').setAttribute('aria-expanded','true')}
       });
+      document.getElementById('empty').hidden = [...prose.querySelectorAll('.sec')].some(s=>s.style.display!=='none');
     });
   }
 })();

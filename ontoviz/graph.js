@@ -14,7 +14,7 @@ export async function createGraph(container, data, opts = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const G = {}; // 공개 API 객체(아래에서 채움)
   const forceGL = /[?&]gl=1/.test(location.search) || sessionStorage.getItem("hmc_gl") === "1";
-  const renderer = new THREE.WebGPURenderer({ antialias: !low, alpha: false, forceWebGL: forceGL });
+  const renderer = new THREE.WebGPURenderer({ antialias: !low, alpha: true, forceWebGL: forceGL });
   await renderer.init();
   const GPU = !!renderer.backend.isWebGPUBackend;
   // GPU 장치 상실(드라이버 리셋 · 과부하) → 이 세션은 WebGL2 경로로 다시 시작
@@ -25,7 +25,7 @@ export async function createGraph(container, data, opts = {}) {
   /* 휴대폰도 2배로 그린다 — 1.5배 상한이면 패널 글자가 뭉갠다. 느린 기기는 아래 적응형 감쇠가 받는다. */
   const PR_MAX = Math.min(devicePixelRatio || 1, 2);
   renderer.setPixelRatio(PR_MAX);
-  renderer.setClearColor(0x000000, 1);
+  renderer.setClearColor(0x041426, 0);
   container.append(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 1, 8000);
   camera.position.set(0, 120, 1100);
